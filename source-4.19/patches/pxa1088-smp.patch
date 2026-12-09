@@ -1,0 +1,294 @@
+diff --git a/arch/arm/mach-mmp/Kconfig b/arch/arm/mach-mmp/Kconfig
+--- a/arch/arm/mach-mmp/Kconfig
++++ b/arch/arm/mach-mmp/Kconfig
+@@ -153,11 +153,13 @@
+ config MACH_PXA1088_DT
+     bool "Support Marvell PXA1088 (Cortex-A7) platforms from device tree"
+     depends on ARCH_MULTI_V7
+     select ARM_GIC
++    select HAVE_SMP
++    select HAVE_ARM_SCU
+     select PINCTRL
+     select PINCTRL_SINGLE
+     select COMMON_CLK
+     help
+       Include the initial Device Tree machine entry for the Marvell PXA1088
+       based Samsung Galaxy Tab 3 Lite Wi-Fi (SM-T230). This is kept separate
+       from PXA988 because its Cortex-A7 SMP, power, clock and reset support
+       requires a dedicated port.
+diff --git a/arch/arm/mach-mmp/Makefile b/arch/arm/mach-mmp/Makefile
+--- a/arch/arm/mach-mmp/Makefile
++++ b/arch/arm/mach-mmp/Makefile
+@@ -38,4 +38,7 @@
+ obj-$(CONFIG_MACH_PXA1088_DT)	+= pxa1088-dt.o
++ifeq ($(CONFIG_SMP),y)
++obj-$(CONFIG_MACH_PXA1088_DT)	+= platsmp-pxa1088.o headsmp-pxa1088.o
++endif
+ ifeq ($(CONFIG_PM_GENERIC_DOMAINS),y)
+ obj-$(CONFIG_MACH_PXA988_DT)	+= pxa988-pm-domain.o
+ endif
+diff --git a/arch/arm/boot/dts/pxa1088.dtsi b/arch/arm/boot/dts/pxa1088.dtsi
+--- a/arch/arm/boot/dts/pxa1088.dtsi
++++ b/arch/arm/boot/dts/pxa1088.dtsi
+@@ -28,14 +28,28 @@
+ 	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
+ 		cpu@0 {
++			device_type = "cpu";
+ 			compatible = "arm,cortex-a7";
++			reg = <0>;
++			enable-method = "marvell,pxa1088-smp";
+ 		};
+ 		cpu@1 {
++			device_type = "cpu";
+ 			compatible = "arm,cortex-a7";
++			reg = <1>;
++			enable-method = "marvell,pxa1088-smp";
+ 		};
+ 		cpu@2 {
++			device_type = "cpu";
+ 			compatible = "arm,cortex-a7";
++			reg = <2>;
++			enable-method = "marvell,pxa1088-smp";
+ 		};
+ 		cpu@3 {
++			device_type = "cpu";
+ 			compatible = "arm,cortex-a7";
++			reg = <3>;
++			enable-method = "marvell,pxa1088-smp";
+ 		};
+ 	};
+diff --git a/arch/arm/configs/degaswifi_android_defconfig b/arch/arm/configs/degaswifi_android_defconfig
+--- a/arch/arm/configs/degaswifi_android_defconfig
++++ b/arch/arm/configs/degaswifi_android_defconfig
+@@ -52,1 +52,1 @@
+-# CONFIG_SMP is not set
++CONFIG_SMP=y
+@@ -55,1 +55,1 @@
+-CONFIG_NR_CPUS=2
++CONFIG_NR_CPUS=4
+diff --git a/arch/arm/mach-mmp/headsmp-pxa1088.S b/arch/arm/mach-mmp/headsmp-pxa1088.S
+new file mode 100644
+--- /dev/null
++++ b/arch/arm/mach-mmp/headsmp-pxa1088.S
+@@ -0,0 +1,49 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Marvell PXA1088 secondary CPU startup and reset-vector dispatch.
++ * The holding-pen sequence follows the original PXA1088 implementation.
++ */
++#include <linux/linkage.h>
++#include <asm/assembler.h>
++
++	.arm
++	.align 3
++
++ENTRY(pxa1088_secondary_startup)
++	mrc	p15, 0, r0, c0, c0, 5
++	and	r0, r0, #15
++	adr	r4, 1f
++	ldmia	r4, {r5, r6}
++	sub	r4, r4, r5
++	add	r6, r6, r4
++pen:	ldr	r7, [r6]
++	cmp	r7, r0
++	bne	pen
++
++	bl	v7_invalidate_l1
++	b	secondary_startup
++ENDPROC(pxa1088_secondary_startup)
++
++	.align 2
++1:	.long	.
++	.long	pen_release
++
++/* Executed with the MMU disabled from the CIU warm-reset vector. */
++	.data
++	.align 3
++ENTRY(pxa1088_cpu_reset_entry)
++	adr	r1, pxa1088_cpu_reset_vector
++	mrc	p15, 0, r0, c0, c0, 5
++	and	r0, r0, #15
++1:	ldr	r2, [r1, r0, lsl #2]
++	cmp	r2, #0
++	beq	1b
++	bx	r2
++ENDPROC(pxa1088_cpu_reset_entry)
++
++	.align 2
++	.globl pxa1088_cpu_reset_vector
++pxa1088_cpu_reset_vector:
++	.rept CONFIG_NR_CPUS
++	.long 0
++	.endr
+diff --git a/arch/arm/mach-mmp/platsmp-pxa1088.c b/arch/arm/mach-mmp/platsmp-pxa1088.c
+new file mode 100644
+--- /dev/null
++++ b/arch/arm/mach-mmp/platsmp-pxa1088.c
+@@ -0,0 +1,165 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Marvell PXA1088 quad-core Cortex-A7 SMP bring-up for SM-T230. */
++#include <linux/bitops.h>
++#include <linux/cpu.h>
++#include <linux/delay.h>
++#include <linux/errno.h>
++#include <linux/init.h>
++#include <linux/io.h>
++#include <linux/jiffies.h>
++#include <linux/kernel.h>
++#include <linux/smp.h>
++#include <linux/spinlock.h>
++
++#include <asm/cacheflush.h>
++#include <asm/memory.h>
++#include <asm/outercache.h>
++#include <asm/smp.h>
++#include <asm/smp_plat.h>
++#include <asm/smp_scu.h>
++
++#define PXA1088_APMU_PHYS_BASE		0xd4282800
++#define PXA1088_APMU_SIZE		0x400
++#define PXA1088_CIU_PHYS_BASE		0xd4282c00
++#define PXA1088_CIU_SIZE		0x400
++#define PXA1088_SCU_PHYS_BASE		0xd1dfe000
++#define PXA1088_SCU_SIZE		0x100
++
++#define PXA1088_APMU_CC2_AP		0x0100
++#define PXA1088_CIU_WARM_RESET_VECTOR	0x00d8
++#define PXA1088_CPU_POR_RST(cpu)	BIT((cpu) * 3 + 16)
++#define PXA1088_CPU_CORE_RST(cpu)	BIT((cpu) * 3 + 17)
++#define PXA1088_CPU_DBG_RST(cpu)	BIT((cpu) * 3 + 18)
++
++extern u32 pxa1088_cpu_reset_vector[CONFIG_NR_CPUS];
++extern void pxa1088_secondary_startup(void);
++extern void pxa1088_cpu_reset_entry(void);
++
++static void __iomem *apmu_base;
++static void __iomem *ciu_base;
++static void __iomem *scu_base;
++static DEFINE_SPINLOCK(boot_lock);
++
++static void pxa1088_write_pen_release(int val)
++{
++	pen_release = val;
++	smp_wmb();
++	__cpuc_flush_dcache_area((void *)&pen_release, sizeof(pen_release));
++	outer_clean_range(__pa(&pen_release),
++			  __pa(&pen_release + 1));
++}
++
++static void pxa1088_set_reset_handler(unsigned int cpu, u32 phys_addr)
++{
++	if (WARN_ON(cpu >= CONFIG_NR_CPUS))
++		return;
++
++	pxa1088_cpu_reset_vector[cpu] = phys_addr;
++	__cpuc_flush_dcache_area(&pxa1088_cpu_reset_vector[cpu],
++				 sizeof(pxa1088_cpu_reset_vector[cpu]));
++	outer_clean_range(__pa(&pxa1088_cpu_reset_vector[cpu]),
++			  __pa(&pxa1088_cpu_reset_vector[cpu] + 1));
++}
++
++static unsigned int pxa1088_get_core_count(void)
++{
++	u32 l2_control;
++
++	asm volatile("mrc p15, 1, %0, c9, c0, 2" : "=r" (l2_control));
++	return min_t(unsigned int, ((l2_control >> 24) & 0x3) + 1,
++		     CONFIG_NR_CPUS);
++}
++
++static void __init pxa1088_smp_init_cpus(void)
++{
++	unsigned int cpu, ncores = pxa1088_get_core_count();
++
++	for (cpu = 0; cpu < ncores; cpu++)
++		set_cpu_possible(cpu, true);
++}
++
++static void __init pxa1088_smp_prepare_cpus(unsigned int max_cpus)
++{
++	unsigned int cpu;
++
++	apmu_base = ioremap(PXA1088_APMU_PHYS_BASE, PXA1088_APMU_SIZE);
++	ciu_base = ioremap(PXA1088_CIU_PHYS_BASE, PXA1088_CIU_SIZE);
++	scu_base = ioremap(PXA1088_SCU_PHYS_BASE, PXA1088_SCU_SIZE);
++	if (WARN_ON(!apmu_base || !ciu_base || !scu_base))
++		return;
++
++	scu_enable(scu_base);
++	writel_relaxed((u32)__pa_symbol(pxa1088_cpu_reset_entry),
++		       ciu_base + PXA1088_CIU_WARM_RESET_VECTOR);
++	readl_relaxed(ciu_base + PXA1088_CIU_WARM_RESET_VECTOR);
++	dsb(sy);
++
++	for (cpu = 1; cpu < max_cpus; cpu++) {
++		if (cpu_possible(cpu))
++			pxa1088_set_reset_handler(cpu_logical_map(cpu),
++				(u32)__pa_symbol(pxa1088_secondary_startup));
++	}
++}
++
++static void pxa1088_secondary_init(unsigned int cpu)
++{
++	pxa1088_write_pen_release(-1);
++	spin_lock(&boot_lock);
++	spin_unlock(&boot_lock);
++}
++
++static void pxa1088_cpu_power_up(unsigned int cpu)
++{
++	u32 reset;
++
++	reset = readl_relaxed(apmu_base + PXA1088_APMU_CC2_AP);
++	if (reset & PXA1088_CPU_CORE_RST(cpu)) {
++		reset &= ~(PXA1088_CPU_POR_RST(cpu) |
++			   PXA1088_CPU_CORE_RST(cpu) |
++			   PXA1088_CPU_DBG_RST(cpu));
++		writel_relaxed(reset, apmu_base + PXA1088_APMU_CC2_AP);
++		readl_relaxed(apmu_base + PXA1088_APMU_CC2_AP);
++	}
++}
++
++static int pxa1088_boot_secondary(unsigned int cpu, struct task_struct *idle)
++{
++	unsigned int hwcpu = cpu_logical_map(cpu);
++	unsigned long timeout;
++	u32 reset_entry;
++
++	if (!apmu_base || !ciu_base || hwcpu == 0 || hwcpu >= CONFIG_NR_CPUS)
++		return -EINVAL;
++
++	spin_lock(&boot_lock);
++	pxa1088_write_pen_release(hwcpu);
++	pxa1088_set_reset_handler(hwcpu,
++		(u32)__pa_symbol(pxa1088_secondary_startup));
++
++	reset_entry = (u32)__pa_symbol(pxa1088_cpu_reset_entry);
++	writel_relaxed(reset_entry, ciu_base + PXA1088_CIU_WARM_RESET_VECTOR);
++	readl_relaxed(ciu_base + PXA1088_CIU_WARM_RESET_VECTOR);
++	dsb(sy);
++
++	pxa1088_cpu_power_up(hwcpu);
++	timeout = jiffies + HZ;
++	while (time_before(jiffies, timeout)) {
++		smp_rmb();
++		if (pen_release == -1)
++			break;
++		udelay(10);
++	}
++
++	spin_unlock(&boot_lock);
++	return pen_release == -1 ? 0 : -ENOSYS;
++}
++
++static const struct smp_operations pxa1088_smp_ops __initconst = {
++	.smp_init_cpus		= pxa1088_smp_init_cpus,
++	.smp_prepare_cpus	= pxa1088_smp_prepare_cpus,
++	.smp_secondary_init	= pxa1088_secondary_init,
++	.smp_boot_secondary	= pxa1088_boot_secondary,
++};
++
++CPU_METHOD_OF_DECLARE(pxa1088_smp, "marvell,pxa1088-smp",
++		      &pxa1088_smp_ops);

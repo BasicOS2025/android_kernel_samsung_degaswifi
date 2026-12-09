@@ -1,0 +1,52 @@
+diff --git a/arch/arm/boot/dts/Makefile b/arch/arm/boot/dts/Makefile
+index 58c1d85..f51e125 100644
+--- a/arch/arm/boot/dts/Makefile
++++ b/arch/arm/boot/dts/Makefile
+@@ -330,3 +330,9 @@
+ 	pxa986-samsung-goyawifi.dtb \
+ 	pxa986-samsung-lt02wifi.dtb \
++	pxa1088-degaswifi-r01.dtb \
++	pxa1088-degaswifi-r02.dtb \
++	pxa1088-degaswifi-r03.dtb \
++	pxa1088-degaswifiusa-r01.dtb \
++	pxa1088-degaswifiusa-r02.dtb \
++	pxa1088-degaswifiusa-r03.dtb \
+ 	mmp2-brownstone.dtb
+diff --git a/arch/arm/mach-mmp/pxa988-dt.c b/arch/arm/mach-mmp/pxa988-dt.c
+index 18a755c..002d67b 100644
+--- a/arch/arm/mach-mmp/pxa988-dt.c
++++ b/arch/arm/mach-mmp/pxa988-dt.c
+@@ -133,9 +133,33 @@
+ DT_MACHINE_START(PXA988_DT, "Marvell PXA988 (Device Tree)")
+ 	.map_io		= mmp_map_io,
+ 	.init_irq	= pxa988_dt_init_irq,
+ 	.init_time	= pxa988_dt_init_time,
+ 	.restart	= pxa988_restart,
+ 	.dt_compat	= pxa988_dt_board_compat,
+ 	.l2c_aux_val	= 0x30800000,
+ 	.l2c_aux_mask	= 0xce7fffff,
+ MACHINE_END
++
++/*
++ * Initial DT-only entry for the PXA1088 Degas Wi-Fi board.
++ *
++ * Keep this separate from the PXA988 descriptor: PXA1088 uses Cortex-A7
++ * cores and different interrupt routing. This minimal bring-up relies on
++ * the GIC and architected timer described by the target DT. PXA1088 SMP,
++ * power management, clocks and board peripherals still need native porting.
++ */
++static void __init pxa1088_dt_init_irq(void)
++{
++	irqchip_init();
++}
++
++static const char *const pxa1088_dt_board_compat[] __initconst = {
++	"mrvl,pxa1088-sec",
++	"mrvl,pxa1088",
++	NULL,
++};
++
++DT_MACHINE_START(PXA1088_DT, "Marvell PXA1088 (Device Tree)")
++	.init_irq	= pxa1088_dt_init_irq,
++	.dt_compat	= pxa1088_dt_board_compat,
++MACHINE_END

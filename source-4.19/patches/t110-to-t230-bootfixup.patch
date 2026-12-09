@@ -1,0 +1,13 @@
+diff --git a/arch/arm/kernel/samsung_pxa_bootfixup.c b/arch/arm/kernel/samsung_pxa_bootfixup.c
+index 7a10e10..4b29a20 100644
+--- a/arch/arm/kernel/samsung_pxa_bootfixup.c
++++ b/arch/arm/kernel/samsung_pxa_bootfixup.c
+@@ -32,4 +32,7 @@
+ 	if (!blob || fdt_check_header(blob) ||
+ 	    (fdt_node_check_compatible(blob, 0, "samsung,goyawifi") &&
+-	     fdt_node_check_compatible(blob, 0, "samsung,lt02wifi")))
++	     fdt_node_check_compatible(blob, 0, "samsung,lt02wifi") &&
++	     fdt_node_check_compatible(blob, 0, "samsung,degaswifi") &&
++	     fdt_node_check_compatible(blob, 0, "mrvl,pxa1088-sec") &&
++	     fdt_node_check_compatible(blob, 0, "mrvl,pxa1088")))
+ 		return;
