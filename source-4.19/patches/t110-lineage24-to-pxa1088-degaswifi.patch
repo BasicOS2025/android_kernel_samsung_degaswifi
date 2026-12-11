@@ -618,10 +618,10 @@ index 000000000..7d2b3f65f
 +};
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifi-r01.dts b/arch/arm/boot/dts/pxa1088-degaswifi-r01.dts
 new file mode 100644
-index 000000000..cec602e3c
+index 000000000..0325f40b2
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifi-r01.dts
-@@ -0,0 +1,1552 @@
+@@ -0,0 +1,1553 @@
 +/* arch/arm/boot/dts/pxa1088-degaswifi-r01.dts
 + * Copyright (C) 2014 Samsung Electronics Co, Ltd.
 + *
@@ -2174,12 +2174,13 @@ index 000000000..cec602e3c
 +
 +/include/ "mmp-dsi-panel-s6d7aa0x-boe-wxga-video.dtsi"
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
++/include/ "pxa1088-degaswifi-usb-4.19.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifi-r02.dts b/arch/arm/boot/dts/pxa1088-degaswifi-r02.dts
 new file mode 100644
-index 000000000..c836ab518
+index 000000000..eeef767b8
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifi-r02.dts
-@@ -0,0 +1,1552 @@
+@@ -0,0 +1,1553 @@
 +/* arch/arm/boot/dts/pxa1088-degaswifi-r01.dts
 + * Copyright (C) 2014 Samsung Electronics Co, Ltd.
 + *
@@ -3732,12 +3733,13 @@ index 000000000..c836ab518
 +
 +/include/ "mmp-dsi-panel-s6d7aa0x-boe-wxga-video.dtsi"
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
++/include/ "pxa1088-degaswifi-usb-4.19.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifi-r03.dts b/arch/arm/boot/dts/pxa1088-degaswifi-r03.dts
 new file mode 100755
-index 000000000..43844d32a
+index 000000000..f501fdb92
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifi-r03.dts
-@@ -0,0 +1,1552 @@
+@@ -0,0 +1,1553 @@
 +/* arch/arm/boot/dts/pxa1088-degaswifi-r03.dts
 + * Copyright (C) 2014 Samsung Electronics Co, Ltd.
 + *
@@ -5290,12 +5292,30 @@ index 000000000..43844d32a
 +
 +/include/ "mmp-dsi-panel-s6d7aa0x-boe-wxga-video.dtsi"
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
++/include/ "pxa1088-degaswifi-usb-4.19.dtsi"
+diff --git a/arch/arm/boot/dts/pxa1088-degaswifi-usb-4.19.dtsi b/arch/arm/boot/dts/pxa1088-degaswifi-usb-4.19.dtsi
+new file mode 100644
+index 000000000..d77dd7e61
+--- /dev/null
++++ b/arch/arm/boot/dts/pxa1088-degaswifi-usb-4.19.dtsi
+@@ -0,0 +1,11 @@
++/* Replace 3.17 USB role devices with one 4.19 ChipIdea controller. */
++&usbphy { status = "disabled"; };
++&udc { status = "disabled"; };
++&ehci { status = "disabled"; };
++&otg { status = "disabled"; };
++
++&pxa_usb {
++	/* No compatible MUIC extcon driver is available during bring-up. */
++	force-vbus;
++	status = "okay";
++};
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts b/arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts
 new file mode 100644
-index 000000000..75cc5e862
+index 000000000..8ca44ec98
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts
-@@ -0,0 +1,1557 @@
+@@ -0,0 +1,1558 @@
 +/* arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts
 + * Copyright (C) 2014 Samsung Electronics Co, Ltd.
 + *
@@ -6853,12 +6873,13 @@ index 000000000..75cc5e862
 +
 +/include/ "mmp-dsi-panel-s6d7aa0x-boe-wxga-video.dtsi"
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
++/include/ "pxa1088-degaswifi-usb-4.19.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifiusa-r02.dts b/arch/arm/boot/dts/pxa1088-degaswifiusa-r02.dts
 new file mode 100644
-index 000000000..0d6491a20
+index 000000000..5b863581b
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifiusa-r02.dts
-@@ -0,0 +1,1557 @@
+@@ -0,0 +1,1558 @@
 +/* arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts
 + * Copyright (C) 2014 Samsung Electronics Co, Ltd.
 + *
@@ -8416,12 +8437,13 @@ index 000000000..0d6491a20
 +
 +/include/ "mmp-dsi-panel-s6d7aa0x-boe-wxga-video.dtsi"
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
++/include/ "pxa1088-degaswifi-usb-4.19.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifiusa-r03.dts b/arch/arm/boot/dts/pxa1088-degaswifiusa-r03.dts
 new file mode 100644
-index 000000000..479750ed4
+index 000000000..e9cbb04bd
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifiusa-r03.dts
-@@ -0,0 +1,1557 @@
+@@ -0,0 +1,1558 @@
 +/* arch/arm/boot/dts/pxa1088-degaswifiusa-r03.dts
 + * Copyright (C) 2014 Samsung Electronics Co, Ltd.
 + *
@@ -9979,12 +10001,13 @@ index 000000000..479750ed4
 +
 +/include/ "mmp-dsi-panel-s6d7aa0x-boe-wxga-video.dtsi"
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
++/include/ "pxa1088-degaswifi-usb-4.19.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088.dtsi b/arch/arm/boot/dts/pxa1088.dtsi
 new file mode 100644
-index 000000000..428a4303e
+index 000000000..98721fde3
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088.dtsi
-@@ -0,0 +1,726 @@
+@@ -0,0 +1,738 @@
 +/*
 + *  Copyright (C) 2013 Marvell Technology Group Ltd.
 + *  Author: Chao Xie <chao.xie@marvell.com>
@@ -10164,6 +10187,18 @@ index 000000000..428a4303e
 +				mrvl,intc-for-cp = <0 31 32>;
 +				mrvl,intc-wake-clr = <9  (1 << 3)
 +						      39 (1 << 0 | 1 << 1 | 1 << 6)>;
++			};
++
++			pxa_usb: usb@d4208000 {
++				compatible = "marvell,pxa1088-usb";
++				reg = <0xd4208000 0x1000>,
++				      <0xd4207000 0x200>;
++				reg-names = "controller", "phy";
++				interrupts = <0 44 0x4>;
++				clocks = <&clock PXA988_CLK_USB>;
++				clock-names = "usb";
++				dr_mode = "peripheral";
++				status = "disabled";
 +			};
 +
 +			usbphy: usbphy@d4207000 {
@@ -12348,6 +12383,71 @@ index 7fd371243..21a137b45 100644
  }
  #endif
  
+diff --git a/drivers/usb/chipidea/ci_hdrc_pxa.c b/drivers/usb/chipidea/ci_hdrc_pxa.c
+index 79ec9f83c..187209090 100644
+--- a/drivers/usb/chipidea/ci_hdrc_pxa.c
++++ b/drivers/usb/chipidea/ci_hdrc_pxa.c
+@@ -28,6 +28,7 @@ struct ci_hdrc_pxa {
+ 	struct ci_hdrc_platform_data pdata;
+ 	u32 sleep_clock;
+ 	bool clock_sleep;
++	bool pxa1088;
+ };
+ 
+ static int pxa988_usb_phy_init(struct phy *phy)
+@@ -61,8 +62,14 @@ static int pxa988_usb_phy_init(struct phy *phy)
+ 	/* Power up PHY power block */
+ 	writel(0x10901003, base + 0x104);
+ 
+-	for (i = 0; i < ARRAY_SIZE(regs); i++)
+-		writew(regs[i].value, base + regs[i].offset);
++	for (i = 0; i < ARRAY_SIZE(regs); i++) {
++		u16 setting = regs[i].value;
++
++		/* Stock Degas uses RX SQ_THRESH=0xa; Goya uses 0xc. */
++		if (pxa->pxa1088 && regs[i].offset == 0x20)
++			setting = (setting & ~(0xf << 4)) | (0xa << 4);
++		writew(setting, base + regs[i].offset);
++	}
+ 
+ 	ret = readw_poll_timeout(base + 0x08, value, value & BIT(15),
+ 				 10, 200000);
+@@ -136,6 +143,8 @@ static int ci_hdrc_pxa_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	pxa->dev = dev;
++	pxa->pxa1088 = of_device_is_compatible(dev->of_node,
++						 "marvell,pxa1088-usb");
+ 
+ 	/* Controller registers (0xd4208000, 0x1000) */
+ 	res_ctrl = platform_get_resource_byname(pdev, IORESOURCE_MEM, "controller");
+@@ -181,13 +190,14 @@ static int ci_hdrc_pxa_probe(struct platform_device *pdev)
+ 			dev_err(dev, "failed to enable usb clock: %d\n", ret);
+ 			return ret;
+ 		}
+-	} else if (pxa->clk_reg) {
+-		/* Direct register clock enable: release AXI reset & enable clock */
++	} else {
++		ret = PTR_ERR(pxa->clk);
++		if (ret == -EPROBE_DEFER || !pxa->clk_reg)
++			return ret;
++		/* Legacy fallback when only the APMU register is provided. */
+ 		writel(0x9, pxa->clk_reg);
+ 		readl(pxa->clk_reg);
+ 		udelay(20);
+-	} else {
+-		dev_warn(dev, "neither clk nor clock MMIO resource provided\n");
+ 	}
+ 
+ 	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
+@@ -305,6 +315,7 @@ static const struct dev_pm_ops ci_hdrc_pxa_pm = {
+ static const struct of_device_id ci_hdrc_pxa_match[] = {
+ 	{ .compatible = "marvell,pxa986-usb" },
+ 	{ .compatible = "marvell,pxa988-usb" },
++	{ .compatible = "marvell,pxa1088-usb" },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, ci_hdrc_pxa_match);
 diff --git a/include/dt-bindings/linux/sizes.h b/include/dt-bindings/linux/sizes.h
 new file mode 100644
 index 000000000..0e0bb3d49
