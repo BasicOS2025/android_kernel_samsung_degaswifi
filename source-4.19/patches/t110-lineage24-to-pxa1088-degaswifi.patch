@@ -618,7 +618,7 @@ index 000000000..7d2b3f65f
 +};
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifi-r01.dts b/arch/arm/boot/dts/pxa1088-degaswifi-r01.dts
 new file mode 100644
-index 000000000..3e3ddbc03
+index 000000000..cec602e3c
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifi-r01.dts
 @@ -0,0 +1,1552 @@
@@ -1697,7 +1697,7 @@ index 000000000..3e3ddbc03
 +			record-size = <0x8000>;
 +			console-size = <0x30000>;
 +			dump-oops = <0>;
-+			status = "okay";
++			status = "disabled";
 +		};
 +
 +	};
@@ -2176,7 +2176,7 @@ index 000000000..3e3ddbc03
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifi-r02.dts b/arch/arm/boot/dts/pxa1088-degaswifi-r02.dts
 new file mode 100644
-index 000000000..6cce0ba59
+index 000000000..c836ab518
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifi-r02.dts
 @@ -0,0 +1,1552 @@
@@ -3255,7 +3255,7 @@ index 000000000..6cce0ba59
 +			record-size = <0x8000>;
 +			console-size = <0x30000>;
 +			dump-oops = <0>;
-+			status = "okay";
++			status = "disabled";
 +		};
 +
 +	};
@@ -3734,7 +3734,7 @@ index 000000000..6cce0ba59
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifi-r03.dts b/arch/arm/boot/dts/pxa1088-degaswifi-r03.dts
 new file mode 100755
-index 000000000..60ec092ec
+index 000000000..43844d32a
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifi-r03.dts
 @@ -0,0 +1,1552 @@
@@ -4813,7 +4813,7 @@ index 000000000..60ec092ec
 +			record-size = <0x8000>;
 +			console-size = <0x30000>;
 +			dump-oops = <0>;
-+			status = "okay";
++			status = "disabled";
 +		};
 +
 +	};
@@ -5292,7 +5292,7 @@ index 000000000..60ec092ec
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts b/arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts
 new file mode 100644
-index 000000000..ae2930897
+index 000000000..75cc5e862
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts
 @@ -0,0 +1,1557 @@
@@ -6376,7 +6376,7 @@ index 000000000..ae2930897
 +			record-size = <0x8000>;
 +			console-size = <0x30000>;
 +			dump-oops = <0>;
-+			status = "okay";
++			status = "disabled";
 +		};
 +
 +	};
@@ -6855,7 +6855,7 @@ index 000000000..ae2930897
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifiusa-r02.dts b/arch/arm/boot/dts/pxa1088-degaswifiusa-r02.dts
 new file mode 100644
-index 000000000..f8247fa1c
+index 000000000..0d6491a20
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifiusa-r02.dts
 @@ -0,0 +1,1557 @@
@@ -7939,7 +7939,7 @@ index 000000000..f8247fa1c
 +			record-size = <0x8000>;
 +			console-size = <0x30000>;
 +			dump-oops = <0>;
-+			status = "okay";
++			status = "disabled";
 +		};
 +
 +	};
@@ -8418,7 +8418,7 @@ index 000000000..f8247fa1c
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifiusa-r03.dts b/arch/arm/boot/dts/pxa1088-degaswifiusa-r03.dts
 new file mode 100644
-index 000000000..ed9d7c2be
+index 000000000..479750ed4
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifiusa-r03.dts
 @@ -0,0 +1,1557 @@
@@ -9502,7 +9502,7 @@ index 000000000..ed9d7c2be
 +			record-size = <0x8000>;
 +			console-size = <0x30000>;
 +			dump-oops = <0>;
-+			status = "okay";
++			status = "disabled";
 +		};
 +
 +	};
@@ -9981,10 +9981,10 @@ index 000000000..ed9d7c2be
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088.dtsi b/arch/arm/boot/dts/pxa1088.dtsi
 new file mode 100644
-index 000000000..841199453
+index 000000000..f1b77125a
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088.dtsi
-@@ -0,0 +1,652 @@
+@@ -0,0 +1,699 @@
 +/*
 + *  Copyright (C) 2013 Marvell Technology Group Ltd.
 + *  Author: Chao Xie <chao.xie@marvell.com>
@@ -10002,6 +10002,39 @@ index 000000000..841199453
 +
 +/ {
 +	interrupt-parent = <&gic>;
++
++	/* Fixed legacy carveouts: preserve firmware buffers until their consumers
++	 * are ported. The old reserved_memory node is not a Linux binding.
++	 */
++	reserved-memory {
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges;
++
++		cp@7e00000 {
++			reg = <0x07e00000 0x00200000>;
++			no-map;
++		};
++
++		degas_ramoops: ramoops@8100000 {
++			compatible = "ramoops";
++			reg = <0x08100000 0x00040000>;
++			record-size = <0x8000>;
++			console-size = <0x30000>;
++			no-dump-oops;
++		};
++
++		/* Stock: ALIGN(ALIGN(800,16) * ALIGN(1280,4) * 4 * 3, 1 MiB). */
++		degas_framebuffer: framebuffer@17000000 {
++			reg = <0x17000000 0x00c00000>;
++			no-map;
++		};
++
++		ion@9000000 {
++			reg = <0x09000000 0x07000000>;
++			no-map;
++		};
++	};
 +
 +	aliases {
 +		serial0 = &uart1;
@@ -10053,12 +10086,12 @@ index 000000000..841199453
 +
 +	timer {
 +		compatible = "arm,armv7-timer";
-+		/* PPI secure/nonsecure IRQ, active low level-sensitive */
-+		interrupts = <1 13 0x308>,
-+			     <1 14 0x308>,
-+			     <1 11 0x308>,
-+			     <1 10 0x308>;
-+		clock-frequency = <0>;
++		/* Level-low PPIs on all four Cortex-A7 CPUs (mask bits [11:8]). */
++		interrupts = <1 13 0xf08>,
++			     <1 14 0xf08>,
++			     <1 11 0xf08>,
++			     <1 10 0xf08>;
++		/* Use the firmware CNTFRQ value; zero overrides it in Linux 4.19. */
 +	};
 +
 +	pmu {
@@ -10391,6 +10424,8 @@ index 000000000..841199453
 +			};
 +
 +			uart1: uart@d4036000 {
++				clocks = <&clock PXA988_CLK_UART2>;
++				resets = <&clock PXA988_CLK_UART2>;
 +				compatible = "mrvl,mmp-uart";
 +				reg = <0xd4036000 0x1000>;
 +				interrupts = <0 59 0x4>;
@@ -10402,6 +10437,8 @@ index 000000000..841199453
 +			};
 +
 +			uart2: uart@d4017000 {
++				clocks = <&clock PXA988_CLK_UART0>;
++				resets = <&clock PXA988_CLK_UART0>;
 +				compatible = "mrvl,mmp-uart";
 +				reg = <0xd4017000 0x1000>;
 +				interrupts = <0 27 0x4>;
@@ -10413,6 +10450,8 @@ index 000000000..841199453
 +			};
 +
 +			uart3: uart@d4018000 {
++				clocks = <&clock PXA988_CLK_UART1>;
++				resets = <&clock PXA988_CLK_UART1>;
 +				compatible = "mrvl,mmp-uart";
 +				reg = <0xd4018000 0x1000>;
 +				interrupts = <0 28 0x4>;
@@ -10424,6 +10463,8 @@ index 000000000..841199453
 +			};
 +
 +			gpio: gpio@d4019000 {
++				clocks = <&clock PXA988_CLK_GPIO>;
++				resets = <&clock PXA988_CLK_GPIO>;
 +				compatible = "marvell,mmp-gpio";
 +				#address-cells = <1>;
 +				#size-cells = <1>;
@@ -10465,6 +10506,8 @@ index 000000000..841199453
 +			};
 +
 +			twsi0: i2c@d4011000 {
++				clocks = <&clock PXA988_CLK_TWSI0>;
++				resets = <&clock PXA988_CLK_TWSI0>;
 +				compatible = "mrvl,mmp-twsi";
 +				#address-cells = <1>;
 +				#size-cells = <0>;
@@ -10483,6 +10526,8 @@ index 000000000..841199453
 +			};
 +
 +			twsi1: i2c@d4010800 {
++				clocks = <&clock PXA988_CLK_TWSI1>;
++				resets = <&clock PXA988_CLK_TWSI1>;
 +				compatible = "mrvl,mmp-twsi";
 +				#address-cells = <1>;
 +				#size-cells = <0>;
@@ -10498,6 +10543,8 @@ index 000000000..841199453
 +			};
 +
 +			twsi2: i2c@d4037000 {
++				clocks = <&clock PXA988_CLK_TWSI2>;
++				resets = <&clock PXA988_CLK_TWSI2>;
 +				compatible = "mrvl,mmp-twsi";
 +				#address-cells = <1>;
 +				#size-cells = <0>;
@@ -11595,7 +11642,7 @@ index 000000000..9409d6f35
 +CONFIG_STATIC_USERMODEHELPER_PATH=""
 +# CONFIG_FW_CACHE is not set
 diff --git a/arch/arm/kernel/samsung_pxa_bootfixup.c b/arch/arm/kernel/samsung_pxa_bootfixup.c
-index b0cdfd140..6dd49e432 100644
+index b0cdfd140..5acfd3870 100644
 --- a/arch/arm/kernel/samsung_pxa_bootfixup.c
 +++ b/arch/arm/kernel/samsung_pxa_bootfixup.c
 @@ -31,7 +31,10 @@ void __init samsung_pxa_fixup_boot_fdt(void *blob, phys_addr_t dt_phys)
@@ -11610,6 +11657,42 @@ index b0cdfd140..6dd49e432 100644
  		return;
  
  	chosen = fdt_path_offset(blob, "/chosen");
+@@ -40,23 +43,29 @@ void __init samsung_pxa_fixup_boot_fdt(void *blob, phys_addr_t dt_phys)
+ 
+ 	size_prop = fdt_getprop(blob, chosen, "samsung,goyawifi-initrd-size",
+ 				&len);
++	if (!size_prop)
++		size_prop = fdt_getprop(blob, chosen,
++					"samsung,degaswifi-initrd-size", &len);
+ 	if (!size_prop || len != sizeof(*size_prop)) {
++		int start_len, end_len, orig_len;
+ 		const fdt32_t *s_prop = fdt_getprop(blob, chosen,
+-						    "linux,initrd-start", &len);
++						    "linux,initrd-start", &start_len);
+ 		const fdt32_t *e_prop = fdt_getprop(blob, chosen,
+-						    "linux,initrd-end", &len);
++						    "linux,initrd-end", &end_len);
+ 		const fdt32_t *o_prop = fdt_getprop(blob, chosen,
+ 						    "samsung,goyawifi-orig-initrd",
+-						    &len);
++						    &orig_len);
+ 		const char *bcmd = fdt_getprop(blob, chosen,
+ 					       "samsung,goyawifi-boot-cmdline",
+ 					       &len);
+ 		if (bcmd && len > 0)
+-			pr_info("goyawifi: bootloader cmdline: %s\n", bcmd);
+-		if (s_prop && e_prop)
++			pr_info("goyawifi: bootloader cmdline: %.*s\n", len, bcmd);
++		if (s_prop && start_len == sizeof(*s_prop) &&
++		    e_prop && end_len == sizeof(*e_prop))
+ 			pr_info("goyawifi: bootloader initramfs %08x..%08x (orig %08x), FDT at %pa\n",
+ 				fdt32_to_cpu(*s_prop), fdt32_to_cpu(*e_prop),
+-				o_prop ? fdt32_to_cpu(*o_prop) : 0, &dt_phys);
++				o_prop && orig_len == sizeof(*o_prop) ?
++				fdt32_to_cpu(*o_prop) : 0, &dt_phys);
+ 		else
+ 			pr_warn("goyawifi: no initramfs in FDT (FDT at %pa)\n",
+ 				&dt_phys);
 diff --git a/arch/arm/mach-mmp/Kconfig b/arch/arm/mach-mmp/Kconfig
 index 82b4f4149..c9efc9d54 100644
 --- a/arch/arm/mach-mmp/Kconfig
@@ -11717,10 +11800,10 @@ index 000000000..cbdf28c77
 +	.endr
 diff --git a/arch/arm/mach-mmp/platsmp-pxa1088.c b/arch/arm/mach-mmp/platsmp-pxa1088.c
 new file mode 100644
-index 000000000..cfa5d2bd0
+index 000000000..1f4f47f9e
 --- /dev/null
 +++ b/arch/arm/mach-mmp/platsmp-pxa1088.c
-@@ -0,0 +1,165 @@
+@@ -0,0 +1,160 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/* Marvell PXA1088 quad-core Cortex-A7 SMP bring-up for SM-T230. */
 +#include <linux/bitops.h>
@@ -11739,14 +11822,11 @@ index 000000000..cfa5d2bd0
 +#include <asm/outercache.h>
 +#include <asm/smp.h>
 +#include <asm/smp_plat.h>
-+#include <asm/smp_scu.h>
 +
 +#define PXA1088_APMU_PHYS_BASE		0xd4282800
 +#define PXA1088_APMU_SIZE		0x400
 +#define PXA1088_CIU_PHYS_BASE		0xd4282c00
 +#define PXA1088_CIU_SIZE		0x400
-+#define PXA1088_SCU_PHYS_BASE		0xd1dfe000
-+#define PXA1088_SCU_SIZE		0x100
 +
 +#define PXA1088_APMU_CC2_AP		0x0100
 +#define PXA1088_CIU_WARM_RESET_VECTOR	0x00d8
@@ -11760,7 +11840,6 @@ index 000000000..cfa5d2bd0
 +
 +static void __iomem *apmu_base;
 +static void __iomem *ciu_base;
-+static void __iomem *scu_base;
 +static DEFINE_SPINLOCK(boot_lock);
 +
 +static void pxa1088_write_pen_release(int val)
@@ -11807,11 +11886,10 @@ index 000000000..cfa5d2bd0
 +
 +	apmu_base = ioremap(PXA1088_APMU_PHYS_BASE, PXA1088_APMU_SIZE);
 +	ciu_base = ioremap(PXA1088_CIU_PHYS_BASE, PXA1088_CIU_SIZE);
-+	scu_base = ioremap(PXA1088_SCU_PHYS_BASE, PXA1088_SCU_SIZE);
-+	if (WARN_ON(!apmu_base || !ciu_base || !scu_base))
++	if (WARN_ON(!apmu_base || !ciu_base))
 +		return;
 +
-+	scu_enable(scu_base);
++	/* Cortex-A7 has integrated coherency; no Cortex-A9 SCU registers. */
 +	writel_relaxed((u32)__pa_symbol(pxa1088_cpu_reset_entry),
 +		       ciu_base + PXA1088_CIU_WARM_RESET_VECTOR);
 +	readl_relaxed(ciu_base + PXA1088_CIU_WARM_RESET_VECTOR);
@@ -12069,6 +12147,86 @@ index f6c5c37ff..b2b030a01 100644
  
  obj-$(CONFIG_CPU_PXA168) += clk-pxa168.o
  obj-$(CONFIG_CPU_PXA910) += clk-pxa910.o
+diff --git a/drivers/gpu/drm/mmp/mmp_drv.c b/drivers/gpu/drm/mmp/mmp_drv.c
+index de7e71901..0f96aef29 100644
+--- a/drivers/gpu/drm/mmp/mmp_drv.c
++++ b/drivers/gpu/drm/mmp/mmp_drv.c
+@@ -56,27 +56,47 @@ static const struct drm_mode_config_helper_funcs mmp_mode_config_helper_funcs =
+ static int mmp_takeover_get_modes(struct drm_connector *connector)
+ {
+ 	struct drm_display_mode *mode;
++	struct device_node *np = connector->dev->dev->of_node;
++	struct device_node *timings;
++	int ret;
+ 
+ 	mode = drm_mode_create(connector->dev);
+ 	if (!mode)
+ 		return 0;
+ 
+-	mode->clock = 51919;
+-	mode->hdisplay = 1024;
+-	mode->hsync_start = 1147;
+-	mode->hsync_end = 1267;
+-	mode->htotal = 1367;
+-	mode->vdisplay = 600;
+-	mode->vsync_start = 613;
+-	mode->vsync_end = 623;
+-	mode->vtotal = 633;
+-	mode->flags = DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC;
++	/* Explicit board timings override the original Goya takeover mode.
++	 * A malformed timing must not silently fall back to a different panel.
++	 */
++	timings = of_get_child_by_name(np, "display-timings");
++	if (timings) {
++		of_node_put(timings);
++		ret = of_get_drm_display_mode(np, mode, NULL, -1);
++		if (ret) {
++			drm_mode_destroy(connector->dev, mode);
++			return 0;
++		}
++	} else {
++		mode->clock = 51919;
++		mode->hdisplay = 1024;
++		mode->hsync_start = 1147;
++		mode->hsync_end = 1267;
++		mode->htotal = 1367;
++		mode->vdisplay = 600;
++		mode->vsync_start = 613;
++		mode->vsync_end = 623;
++		mode->vtotal = 633;
++		mode->flags = DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC;
++	}
+ 	mode->type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
+ 	drm_mode_set_name(mode);
+ 	drm_mode_probed_add(connector, mode);
+ 
+ 	connector->display_info.width_mm = 154;
+ 	connector->display_info.height_mm = 90;
++	of_property_read_u32(np, "width-mm",
++			     &connector->display_info.width_mm);
++	of_property_read_u32(np, "height-mm",
++			     &connector->display_info.height_mm);
+ 
+ 	return 1;
+ }
+@@ -132,17 +152,10 @@ static void mmp_drm_release(struct drm_device *drm)
+ 	kfree(priv);
+ }
+ 
+-static int mmp_drm_open(struct drm_device *drm, struct drm_file *file)
+-{
+-	/* Allow unprivileged graphics clients (e.g. gralloc) to export PRIME fds */
+-	file->authenticated = 1;
+-	return 0;
+-}
+ 
+ static struct drm_driver mmp_drm_driver = {
+ 	.driver_features = DRIVER_MODESET | DRIVER_GEM | DRIVER_PRIME |
+ 			   DRIVER_ATOMIC,
+-	.open = mmp_drm_open,
+ 	.release = mmp_drm_release,
+ 	.lastclose = drm_fb_helper_lastclose,
+ 	.fops = &mmp_drm_fops,
 diff --git a/include/dt-bindings/linux/sizes.h b/include/dt-bindings/linux/sizes.h
 new file mode 100644
 index 000000000..0e0bb3d49
