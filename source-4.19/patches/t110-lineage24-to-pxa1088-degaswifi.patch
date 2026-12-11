@@ -9981,10 +9981,10 @@ index 000000000..479750ed4
 +/include/ "mmp-dsi-panel-s6d7aa0x-sdc-wxga-video.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088.dtsi b/arch/arm/boot/dts/pxa1088.dtsi
 new file mode 100644
-index 000000000..f1b77125a
+index 000000000..428a4303e
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088.dtsi
-@@ -0,0 +1,699 @@
+@@ -0,0 +1,726 @@
 +/*
 + *  Copyright (C) 2013 Marvell Technology Group Ltd.
 + *  Author: Chao Xie <chao.xie@marvell.com>
@@ -10208,11 +10208,38 @@ index 000000000..f1b77125a
 +			};
 +
 +			disp: disp@d420b000 {
-+				compatible = "marvell,mmp-disp";
-+				reg = <0xd420b000 0x1fc>;
++				compatible = "marvell,pxa988-lcd";
++				reg = <0xd420b000 0x300>;
 +				lpm-qos = <PM_QOS_CPUIDLE_BLOCK_DDR>;
 +				interrupts = <0 41 0x4>;
++				clocks = <&clock PXA988_CLK_LCD_HCLK>,
++					 <&clock PXA988_CLK_LCD_AXI>,
++					 <&clock PXA988_CLK_LCD>,
++					 <&clock PXA988_CLK_DSI_PHY>,
++					 <&clock PXA988_CLK_DSI_ESC>;
++				clock-names = "hclk", "axi", "lcd",
++					      "dsi_phy", "dsi_esc";
++				/* The current DRM path keeps the bootloader's DSI setup. */
++				marvell,bootloader-takeover;
++				width-mm = <94>;
++				height-mm = <150>;
 +				status = "disabled";
++				display-timings {
++					native-mode = <&degas_panel_timing>;
++					degas_panel_timing: timing0 {
++						clock-frequency = <68428800>;
++						hactive = <800>;
++						vactive = <1280>;
++						hfront-porch = <16>;
++						hback-porch = <48>;
++						hsync-len = <16>;
++						vfront-porch = <8>;
++						vback-porch = <6>;
++						vsync-len = <2>;
++						hsync-active = <1>;
++						vsync-active = <1>;
++					};
++				};
 +			};
 +
 +			fb0: fbbase {
