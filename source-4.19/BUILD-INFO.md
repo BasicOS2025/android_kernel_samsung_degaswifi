@@ -25,3 +25,7 @@ The `kernel-zImage-dtb-degaswifi-r01`, `-r02`, and `-r03` files are the kernel z
 ## Status and limitation
 
 This is an experimental kernel build, not a boot-tested ROM or a flash-ready `boot.img`. No SM-T230 device was available for boot testing. SMP online bring-up was added, but CPU hotplug power-down and suspend/resume are not fully ported or verified. Do not describe this image as bootable until it has been tested on hardware.
+
+## Staged r01 artifacts
+
+`artifacts/boot.img` is the staged legacy Samsung boot image for the r01 Degaswifi kernel/DTB. `artifacts/kernel-zImage-dtb-degaswifi-r01` is the kernel-plus-DTB artifact used to assemble it. `artifacts/build_t230_boot.py` reproduces the staged image structure, including the legacy boot-image SHA-1 field.
