@@ -12254,6 +12254,100 @@ index de7e71901..0f96aef29 100644
  	.release = mmp_drm_release,
  	.lastclose = drm_fb_helper_lastclose,
  	.fops = &mmp_drm_fops,
+diff --git a/drivers/mmc/host/sdhci-pxav3.c b/drivers/mmc/host/sdhci-pxav3.c
+index 7fd371243..21a137b45 100644
+--- a/drivers/mmc/host/sdhci-pxav3.c
++++ b/drivers/mmc/host/sdhci-pxav3.c
+@@ -407,11 +407,22 @@ static int sdhci_pxav3_probe(struct platform_device *pdev)
+ 		goto err_clk_get;
+ 	}
+ 	pltfm_host->clk = pxa->clk_io;
+-	clk_prepare_enable(pxa->clk_io);
++	ret = clk_prepare_enable(pxa->clk_io);
++	if (ret)
++		goto err_clk_get;
+ 
+ 	pxa->clk_core = devm_clk_get(dev, "core");
+-	if (!IS_ERR(pxa->clk_core))
+-		clk_prepare_enable(pxa->clk_core);
++	if (IS_ERR(pxa->clk_core)) {
++		ret = PTR_ERR(pxa->clk_core);
++		if (ret != -ENOENT)
++			goto err_clk_io;
++		pxa->clk_core = NULL;
++	}
++	if (pxa->clk_core) {
++		ret = clk_prepare_enable(pxa->clk_core);
++		if (ret)
++			goto err_clk_io;
++	}
+ 
+ 	/* enable 1/8V DDR capable */
+ 	host->mmc->caps |= MMC_CAP_1_8V_DDR;
+@@ -488,8 +499,10 @@ static int sdhci_pxav3_probe(struct platform_device *pdev)
+ err_of_parse:
+ err_cd_req:
+ err_mbus_win:
++	if (pxa->clk_core)
++		clk_disable_unprepare(pxa->clk_core);
++err_clk_io:
+ 	clk_disable_unprepare(pxa->clk_io);
+-	clk_disable_unprepare(pxa->clk_core);
+ err_clk_get:
+ 	sdhci_pltfm_free(pdev);
+ 	return ret;
+@@ -508,7 +521,8 @@ static int sdhci_pxav3_remove(struct platform_device *pdev)
+ 	sdhci_remove_host(host, 1);
+ 
+ 	clk_disable_unprepare(pxa->clk_io);
+-	clk_disable_unprepare(pxa->clk_core);
++	if (pxa->clk_core)
++		clk_disable_unprepare(pxa->clk_core);
+ 
+ 	sdhci_pltfm_free(pdev);
+ 
+@@ -569,7 +583,7 @@ static int sdhci_pxav3_runtime_suspend(struct device *dev)
+ 		mmc_retune_needed(host->mmc);
+ 
+ 	clk_disable_unprepare(pxa->clk_io);
+-	if (!IS_ERR(pxa->clk_core))
++	if (pxa->clk_core)
+ 		clk_disable_unprepare(pxa->clk_core);
+ 
+ 	return 0;
+@@ -580,12 +594,28 @@ static int sdhci_pxav3_runtime_resume(struct device *dev)
+ 	struct sdhci_host *host = dev_get_drvdata(dev);
+ 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+ 	struct sdhci_pxa *pxa = sdhci_pltfm_priv(pltfm_host);
++	int ret;
++
++	ret = clk_prepare_enable(pxa->clk_io);
++	if (ret)
++		return ret;
++	if (pxa->clk_core) {
++		ret = clk_prepare_enable(pxa->clk_core);
++		if (ret)
++			goto err_io;
++	}
+ 
+-	clk_prepare_enable(pxa->clk_io);
+-	if (!IS_ERR(pxa->clk_core))
+-		clk_prepare_enable(pxa->clk_core);
++	ret = sdhci_runtime_resume_host(host);
++	if (ret)
++		goto err_core;
++	return 0;
+ 
+-	return sdhci_runtime_resume_host(host);
++err_core:
++	if (pxa->clk_core)
++		clk_disable_unprepare(pxa->clk_core);
++err_io:
++	clk_disable_unprepare(pxa->clk_io);
++	return ret;
+ }
+ #endif
+ 
 diff --git a/include/dt-bindings/linux/sizes.h b/include/dt-bindings/linux/sizes.h
 new file mode 100644
 index 000000000..0e0bb3d49
