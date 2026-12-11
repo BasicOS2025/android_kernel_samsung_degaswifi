@@ -618,10 +618,10 @@ index 000000000..7d2b3f65f
 +};
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifi-r01.dts b/arch/arm/boot/dts/pxa1088-degaswifi-r01.dts
 new file mode 100644
-index 000000000..0325f40b2
+index 000000000..c25f48ff5
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifi-r01.dts
-@@ -0,0 +1,1553 @@
+@@ -0,0 +1,1558 @@
 +/* arch/arm/boot/dts/pxa1088-degaswifi-r01.dts
 + * Copyright (C) 2014 Samsung Electronics Co, Ltd.
 + *
@@ -1612,7 +1612,7 @@ index 000000000..0325f40b2
 +				marvell,i2c-always-on;
 +				status = "okay";
 +				tsp@20 {
-+					compatible = "zinitix,bt532_tsp";
++					compatible = "zinitix,bt532";
 +					pinctrl-names = "default";
 +					pinctrl-0 = <&tsp_gpio_func &tsp_vendor_func>;
 +					reg = <0x20>;
@@ -1625,6 +1625,11 @@ index 000000000..0325f40b2
 +					tsp_gpio = <&gpio 94 GPIO_ACTIVE_LOW>;
 +					tsp_vdd_supply_type = <1>;
 +					tsp_vdd-supply = <&ldo1>;
++					vdd-supply = <&ldo1>;
++					vcca-supply = <&ldo1>;
++					touchscreen-size-x = <800>;
++					touchscreen-size-y = <1280>;
++					zinitix,mode = <2>;
 +					tsp_vendor_1 = <&gpio 61 GPIO_ACTIVE_LOW>;
 +					tsp_vendor_2 = <&gpio 60 GPIO_ACTIVE_LOW>;
 +				};
@@ -2177,10 +2182,10 @@ index 000000000..0325f40b2
 +/include/ "pxa1088-degaswifi-usb-4.19.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifi-r02.dts b/arch/arm/boot/dts/pxa1088-degaswifi-r02.dts
 new file mode 100644
-index 000000000..eeef767b8
+index 000000000..cd09b93c2
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifi-r02.dts
-@@ -0,0 +1,1553 @@
+@@ -0,0 +1,1558 @@
 +/* arch/arm/boot/dts/pxa1088-degaswifi-r01.dts
 + * Copyright (C) 2014 Samsung Electronics Co, Ltd.
 + *
@@ -3171,7 +3176,7 @@ index 000000000..eeef767b8
 +				marvell,i2c-always-on;
 +				status = "okay";
 +				tsp@20 {
-+					compatible = "zinitix,bt532_tsp";
++					compatible = "zinitix,bt532";
 +					pinctrl-names = "default";
 +					pinctrl-0 = <&tsp_gpio_func &tsp_vendor_func>;
 +					reg = <0x20>;
@@ -3184,6 +3189,11 @@ index 000000000..eeef767b8
 +					tsp_gpio = <&gpio 94 GPIO_ACTIVE_LOW>;
 +					tsp_vdd_supply_type = <1>;
 +					tsp_vdd-supply = <&ldo1>;
++					vdd-supply = <&ldo1>;
++					vcca-supply = <&ldo1>;
++					touchscreen-size-x = <800>;
++					touchscreen-size-y = <1280>;
++					zinitix,mode = <2>;
 +					tsp_vendor_1 = <&gpio 61 GPIO_ACTIVE_LOW>;
 +					tsp_vendor_2 = <&gpio 60 GPIO_ACTIVE_LOW>;
 +				};
@@ -3736,10 +3746,10 @@ index 000000000..eeef767b8
 +/include/ "pxa1088-degaswifi-usb-4.19.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifi-r03.dts b/arch/arm/boot/dts/pxa1088-degaswifi-r03.dts
 new file mode 100755
-index 000000000..f501fdb92
+index 000000000..382c50c19
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifi-r03.dts
-@@ -0,0 +1,1553 @@
+@@ -0,0 +1,1558 @@
 +/* arch/arm/boot/dts/pxa1088-degaswifi-r03.dts
 + * Copyright (C) 2014 Samsung Electronics Co, Ltd.
 + *
@@ -4730,7 +4740,7 @@ index 000000000..f501fdb92
 +				marvell,i2c-always-on;
 +				status = "okay";
 +				tsp@20 {
-+					compatible = "zinitix,bt532_tsp";
++					compatible = "zinitix,bt532";
 +					pinctrl-names = "default";
 +					pinctrl-0 = <&tsp_gpio_func &tsp_vendor_func>;
 +					reg = <0x20>;
@@ -4743,6 +4753,11 @@ index 000000000..f501fdb92
 +					tsp_gpio = <&gpio 94 GPIO_ACTIVE_LOW>;
 +					tsp_vdd_supply_type = <1>;
 +					tsp_vdd-supply = <&ldo1>;
++					vdd-supply = <&ldo1>;
++					vcca-supply = <&ldo1>;
++					touchscreen-size-x = <800>;
++					touchscreen-size-y = <1280>;
++					zinitix,mode = <2>;
 +					tsp_vendor_1 = <&gpio 61 GPIO_ACTIVE_LOW>;
 +					tsp_vendor_2 = <&gpio 60 GPIO_ACTIVE_LOW>;
 +				};
@@ -5312,10 +5327,10 @@ index 000000000..d77dd7e61
 +};
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts b/arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts
 new file mode 100644
-index 000000000..8ca44ec98
+index 000000000..6434414ef
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts
-@@ -0,0 +1,1558 @@
+@@ -0,0 +1,1563 @@
 +/* arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts
 + * Copyright (C) 2014 Samsung Electronics Co, Ltd.
 + *
@@ -6311,7 +6326,7 @@ index 000000000..8ca44ec98
 +				marvell,i2c-always-on;
 +				status = "okay";
 +				tsp@20 {
-+					compatible = "zinitix,bt532_tsp";
++					compatible = "zinitix,bt532";
 +					pinctrl-names = "default";
 +					pinctrl-0 = <&tsp_gpio_func &tsp_vendor_func>;
 +					reg = <0x20>;
@@ -6324,6 +6339,11 @@ index 000000000..8ca44ec98
 +					tsp_gpio = <&gpio 94 GPIO_ACTIVE_LOW>;
 +					tsp_vdd_supply_type = <1>;
 +					tsp_vdd-supply = <&ldo1>;
++					vdd-supply = <&ldo1>;
++					vcca-supply = <&ldo1>;
++					touchscreen-size-x = <800>;
++					touchscreen-size-y = <1280>;
++					zinitix,mode = <2>;
 +					tsp_vendor_1 = <&gpio 61 GPIO_ACTIVE_LOW>;
 +					tsp_vendor_2 = <&gpio 60 GPIO_ACTIVE_LOW>;
 +				};
@@ -6876,10 +6896,10 @@ index 000000000..8ca44ec98
 +/include/ "pxa1088-degaswifi-usb-4.19.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifiusa-r02.dts b/arch/arm/boot/dts/pxa1088-degaswifiusa-r02.dts
 new file mode 100644
-index 000000000..5b863581b
+index 000000000..be59d2c45
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifiusa-r02.dts
-@@ -0,0 +1,1558 @@
+@@ -0,0 +1,1563 @@
 +/* arch/arm/boot/dts/pxa1088-degaswifiusa-r01.dts
 + * Copyright (C) 2014 Samsung Electronics Co, Ltd.
 + *
@@ -7875,7 +7895,7 @@ index 000000000..5b863581b
 +				marvell,i2c-always-on;
 +				status = "okay";
 +				tsp@20 {
-+					compatible = "zinitix,bt532_tsp";
++					compatible = "zinitix,bt532";
 +					pinctrl-names = "default";
 +					pinctrl-0 = <&tsp_gpio_func &tsp_vendor_func>;
 +					reg = <0x20>;
@@ -7888,6 +7908,11 @@ index 000000000..5b863581b
 +					tsp_gpio = <&gpio 94 GPIO_ACTIVE_LOW>;
 +					tsp_vdd_supply_type = <1>;
 +					tsp_vdd-supply = <&ldo1>;
++					vdd-supply = <&ldo1>;
++					vcca-supply = <&ldo1>;
++					touchscreen-size-x = <800>;
++					touchscreen-size-y = <1280>;
++					zinitix,mode = <2>;
 +					tsp_vendor_1 = <&gpio 61 GPIO_ACTIVE_LOW>;
 +					tsp_vendor_2 = <&gpio 60 GPIO_ACTIVE_LOW>;
 +				};
@@ -8440,10 +8465,10 @@ index 000000000..5b863581b
 +/include/ "pxa1088-degaswifi-usb-4.19.dtsi"
 diff --git a/arch/arm/boot/dts/pxa1088-degaswifiusa-r03.dts b/arch/arm/boot/dts/pxa1088-degaswifiusa-r03.dts
 new file mode 100644
-index 000000000..e9cbb04bd
+index 000000000..e0fce6c2b
 --- /dev/null
 +++ b/arch/arm/boot/dts/pxa1088-degaswifiusa-r03.dts
-@@ -0,0 +1,1558 @@
+@@ -0,0 +1,1563 @@
 +/* arch/arm/boot/dts/pxa1088-degaswifiusa-r03.dts
 + * Copyright (C) 2014 Samsung Electronics Co, Ltd.
 + *
@@ -9439,7 +9464,7 @@ index 000000000..e9cbb04bd
 +				marvell,i2c-always-on;
 +				status = "okay";
 +				tsp@20 {
-+					compatible = "zinitix,bt532_tsp";
++					compatible = "zinitix,bt532";
 +					pinctrl-names = "default";
 +					pinctrl-0 = <&tsp_gpio_func &tsp_vendor_func>;
 +					reg = <0x20>;
@@ -9452,6 +9477,11 @@ index 000000000..e9cbb04bd
 +					tsp_gpio = <&gpio 94 GPIO_ACTIVE_LOW>;
 +					tsp_vdd_supply_type = <1>;
 +					tsp_vdd-supply = <&ldo1>;
++					vdd-supply = <&ldo1>;
++					vcca-supply = <&ldo1>;
++					touchscreen-size-x = <800>;
++					touchscreen-size-y = <1280>;
++					zinitix,mode = <2>;
 +					tsp_vendor_1 = <&gpio 61 GPIO_ACTIVE_LOW>;
 +					tsp_vendor_2 = <&gpio 60 GPIO_ACTIVE_LOW>;
 +				};
